@@ -10,7 +10,6 @@ TOKEN_FILE="/data/backend-api-token"
 ENV_FILE="/data/yi.env"
 BACKEND_PID=""
 UPLOAD_PID=""
-VIEWER_PID=""
 BACKEND_STOP_TIMEOUT_SECONDS=20
 BOOTSTRAP_LOG="/tmp/yi-vendor-bootstrap.log"
 
@@ -61,18 +60,10 @@ terminate_upload_ui() {
 }
 
 terminate_all() {
-  terminate_viewer
   terminate_backend
   terminate_upload_ui
 }
 
-terminate_viewer() {
-  if [[ -n "${VIEWER_PID}" ]] && kill -0 "${VIEWER_PID}" 2>/dev/null; then
-    kill -TERM "${VIEWER_PID}" 2>/dev/null || true
-    wait "${VIEWER_PID}" 2>/dev/null || true
-  fi
-  VIEWER_PID=""
-}
 trap terminate_all TERM INT
 
 bashio::log.info "Starting YI RTSP setup Web UI on Home Assistant Ingress..."
@@ -167,6 +158,7 @@ python3 yi_addon_service.py \
   --go2rtc-bin /usr/local/bin/go2rtc \
   --go2rtc-state-dir /data/publisher \
   --go2rtc-api-port 1984 \
+  --go2rtc-api-bind "${YI_GO2RTC_API_BIND:-127.0.0.1}" \
   --go2rtc-rtsp-port "${RTSP_PORT}" \
   --go2rtc-rtsp-bind 0.0.0.0 \
   --discovery-retry-interval 30 &
@@ -192,16 +184,6 @@ done
 if [[ "${ready}" != true ]]; then
   terminate_all
   bashio::exit.nok "YI Home backend health API did not become ready."
-fi
-
-python3 "${APP_ROOT}/yi_viewer_tls.py"
-python3 "${APP_ROOT}/yi_browser_view.py" \
-  --bind 0.0.0.0 --port 8097 --token-file "${TOKEN_FILE}" &
-VIEWER_PID=$!
-sleep 0.2
-if ! kill -0 "${VIEWER_PID}" 2>/dev/null; then
-  terminate_all
-  bashio::exit.nok "Browser viewer failed to start."
 fi
 
 resolve_app_hostname() {
@@ -257,6 +239,5 @@ wait "${BACKEND_PID}"
 rc=$?
 set -e
 BACKEND_PID=""
-terminate_viewer
 terminate_upload_ui
 exit "${rc}"
