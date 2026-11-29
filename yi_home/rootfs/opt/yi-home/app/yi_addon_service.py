@@ -310,6 +310,7 @@ def main() -> int:
     parser.add_argument("--go2rtc-bin", type=Path)
     parser.add_argument("--go2rtc-state-dir", type=Path)
     parser.add_argument("--go2rtc-api-port", type=int, default=1984)
+    parser.add_argument("--go2rtc-api-bind", default="127.0.0.1")
     parser.add_argument("--go2rtc-rtsp-port", type=int, default=8554)
     parser.add_argument("--go2rtc-rtsp-bind", default="127.0.0.1")
     args = parser.parse_args()
@@ -363,6 +364,7 @@ def main() -> int:
                 binary=args.go2rtc_bin.expanduser().resolve(),
                 state_dir=publisher_state.expanduser().resolve(),
                 api_host="127.0.0.1",
+                api_bind=args.go2rtc_api_bind,
                 api_port=args.go2rtc_api_port,
                 rtsp_bind=args.go2rtc_rtsp_bind,
                 rtsp_port=args.go2rtc_rtsp_port,

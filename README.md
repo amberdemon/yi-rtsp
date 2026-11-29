@@ -1,12 +1,12 @@
 # YI RTSP
 
-## Browser viewer (this fork)
+## Browser viewer
 
-The Docker bridge includes a password-protected multi-camera viewer over HTTPS
-for your home Wi-Fi. It reuses the existing camera sessions and keeps YI
-credentials on the bridge. Android Chrome is the current physical-device test
-target. A separate viewer password and one-time private certificate trust step
-are required. See [setup and verification](docs/browser-view.md).
+The independent multi-camera app now lives in
+[amberdemon/yi-view](https://github.com/amberdemon/yi-view).
+This bridge owns YI account access, camera sessions, stream publishing and
+recovery. The viewer owns its HTTPS login, browser interface and media proxy.
+See [private-network connection and migration](docs/browser-view.md).
 
 ## Independent streaming fix (this fork)
 

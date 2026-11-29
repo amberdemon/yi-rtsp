@@ -34,6 +34,7 @@ class Go2RTCPublisherConfig:
     rtsp_port: int = 8554
     startup_timeout: float = 10.0
     terminate_grace: float = 5.0
+    api_bind: str | None = None
 
     def validate(self) -> None:
         if not self.binary.is_file() or not os.access(self.binary, os.X_OK):
@@ -86,7 +87,7 @@ class YiGo2RTCPublisher:
         keys = sorted({normalize_stable_id(value) for value in stable_ids})
         lines = [
             "api:",
-            f'  listen: "{self.config.api_host}:{self.config.api_port}"',
+            f'  listen: "{self.config.api_bind or self.config.api_host}:{self.config.api_port}"',
             "rtsp:",
             f'  listen: "{self.config.rtsp_bind}:{self.config.rtsp_port}"',
             '  default_query: "video&audio"',
