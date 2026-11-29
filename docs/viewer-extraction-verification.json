@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-29",
+  "viewer_repository": "amberdemon/yi-view",
+  "viewer_tests_passed": 16,
+  "bridge_tests_passed": 11,
+  "live_https_video_audio_decode_passed": true,
+  "viewer_login_and_ca_preserved": true,
+  "viewer_restart_preserves_login": true,
+  "bridge_recovers_automatically": true,
+  "bridge_initial_120_second_readiness_exceeded": true,
+  "bridge_recovery_time_not_measured": true,
+  "native_runtime_binaries_unchanged": true,
+  "private_value_scan_passed": true
+}
